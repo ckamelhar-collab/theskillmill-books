@@ -1,0 +1,21 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch08, blok 5
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Laden noodstop bij overbelasting"
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.laadstroom_veilig_maximum
+    below: 6
+    for: "00:00:30"
+conditions:
+  - condition: state
+    entity_id: switch.laadpaal_charge
+    state: "on"
+actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.laadpaal_charge
+  - action: notify.mobile_app_jouw_telefoon
+    data:
+      title: "Laden gestopt"
+      message: "Je huis gebruikt te veel stroom om veilig te laden. Het laden is gepauzeerd."

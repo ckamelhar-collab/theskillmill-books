@@ -1,0 +1,21 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch07, blok 4
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Voorverwarmen beëindigen"
+description: "Zet de gewenste temperatuur terug naar normaal."
+mode: single
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.stroom_nu_goedkoop
+    to: "off"
+    for: "00:05:00"
+  - trigger: time
+    at: "22:00:00"
+  - trigger: homeassistant
+    event: start
+conditions: []
+actions:
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.woonkamer
+    data:
+      temperature: "{{ states('input_number.stooktemperatuur_normaal') | float(20) }}"

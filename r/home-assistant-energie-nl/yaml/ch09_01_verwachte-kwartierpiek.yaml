@@ -1,0 +1,19 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch09, blok 1
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+template:
+  - sensor:
+      - name: "Verwachte kwartierpiek"
+        unique_id: verwachte_kwartierpiek
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        availability: >
+          {{ has_value('sensor.electricity_meter_current_average_demand')
+             and has_value('sensor.electricity_meter_power_consumption') }}
+        state: >
+          {% set gemiddeld = states('sensor.electricity_meter_current_average_demand') | float(0) %}
+          {% set afname = states('sensor.electricity_meter_power_consumption') | float(0) %}
+          {% set terug = states('sensor.electricity_meter_power_production') | float(0) %}
+          {% set verstreken = (now().minute % 15) + now().second / 60 %}
+          {% set netto = afname - terug %}
+          {{ ((gemiddeld * verstreken + netto * (15 - verstreken)) / 15) | round(2) }}

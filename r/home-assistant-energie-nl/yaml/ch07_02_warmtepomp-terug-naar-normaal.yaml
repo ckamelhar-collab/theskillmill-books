@@ -1,0 +1,19 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch07, blok 2
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Warmtepomp: terug naar normaal"
+description: "Zet SG Ready terug als het goedkope uur voorbij is, of bij herstart."
+mode: single
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.stroom_nu_goedkoop
+    to: "off"
+    for: "00:05:00"
+  - trigger: homeassistant
+    event: start
+conditions: []
+actions:
+  - action: select.select_option
+    target:
+      entity_id: select.warmtepomp_sg_ready
+    data:
+      option: "Off"

@@ -1,0 +1,15 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch10, blok 2
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+utility_meter:
+  maand_afname_kwh:
+    source: sensor.p1_meter_energy_import
+    cycle: monthly
+  maand_terug_kwh:
+    source: sensor.p1_meter_energy_export
+    cycle: monthly
+  maand_afname_kosten:
+    source: sensor.p1_meter_energy_import_cost
+    cycle: monthly
+  maand_terug_vergoeding:
+    source: sensor.p1_meter_energy_export_compensation
+    cycle: monthly

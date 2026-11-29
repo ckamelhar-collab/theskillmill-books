@@ -1,0 +1,25 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch10, blok 4
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Maandrapport energie"
+description: "Op de eerste van de maand een overzicht van de vorige maand."
+mode: single
+triggers:
+  - trigger: time
+    at: "07:30:00"
+conditions:
+  - condition: template
+    value_template: "{{ now().day == 1 }}"
+actions:
+  - action: notify.mobile_app_jouw_telefoon
+    data:
+      title: "Energie, vorige maand"
+      message: >
+        {% set afname = state_attr('sensor.maand_afname_kwh', 'last_period') | float(0) %}
+        {% set terug = state_attr('sensor.maand_terug_kwh', 'last_period') | float(0) %}
+        {% set kosten = state_attr('sensor.maand_afname_kosten', 'last_period') | float(0) %}
+        {% set vergoeding = state_attr('sensor.maand_terug_vergoeding', 'last_period') | float(0) %}
+        {% set vast = states('input_number.vaste_kosten_per_maand') | float(0) %}
+        Afname {{ afname | round(1) }} kWh, teruglevering {{ terug | round(1) }} kWh.
+        Kosten afname {{ kosten | round(2) }} euro, vergoeding {{ vergoeding | round(2) }} euro,
+        vaste kosten {{ vast | round(2) }} euro.
+        Saldo: {{ (kosten - vergoeding + vast) | round(2) }} euro.

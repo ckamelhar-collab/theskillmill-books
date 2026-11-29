@@ -1,0 +1,32 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch03, blok 1
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+# In configuration.yaml. Alle adressen en eenheden zijn voorbeelden.
+modbus:
+  - name: omvormer
+    type: tcp
+    host: 192.168.1.50      # IP-adres van je omvormer
+    port: 502
+    sensors:
+      - name: Omvormer vermogen
+        unique_id: omvormer_vermogen
+        device_address: 1         # 'unit id', staat in de handleiding
+        address: 1010             # VOORBEELD, uit de registertabel
+        input_type: holding       # of 'input', ook uit de registertabel
+        data_type: int32
+        scale: 1
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        scan_interval: 15
+      - name: Omvormer opbrengst totaal
+        unique_id: omvormer_opbrengst_totaal
+        device_address: 1
+        address: 1020             # VOORBEELD
+        input_type: holding
+        data_type: uint32
+        scale: 0.1                # staat in de registertabel
+        precision: 1
+        unit_of_measurement: kWh
+        device_class: energy
+        state_class: total_increasing
+        scan_interval: 30

@@ -1,0 +1,19 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch04, blok 3
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Stroom: een goedkoop kwartier begint"
+description: "Voorbeeld-ID's: pas aan op jouw sensoren."
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.stroom_nu_goedkoop
+    from: "off"
+    to: "on"
+conditions:
+  - condition: template
+    value_template: >
+      {{ states('sensor.goedkoopste_kwartieren_vandaag')
+         not in ['unknown', 'unavailable'] }}
+actions:
+  - action: notify.mobile_app_jouw_telefoon
+    data:
+      message: "Een van de goedkoopste kwartieren van vandaag begint."
+mode: single

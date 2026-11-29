@@ -1,0 +1,10 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch04, blok 6
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+type: markdown
+title: Goedkoopste kwartieren vandaag
+content: |
+  {% set lijst = state_attr('sensor.goedkoopste_kwartieren_vandaag',
+                            'goedkoopste_starts') or [] %}
+  {% for s in lijst | sort %}
+  - {{ as_local(as_datetime(s)).strftime('%H:%M') }}
+  {% endfor %}

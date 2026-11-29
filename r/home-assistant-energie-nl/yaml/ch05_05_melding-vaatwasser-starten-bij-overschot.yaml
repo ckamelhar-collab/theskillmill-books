@@ -1,0 +1,21 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch05, blok 5
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Melding: vaatwasser starten bij overschot"
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.zonne_overschot_beschikbaar
+    above: 1500
+    for: "00:10:00"
+conditions:
+  - condition: state
+    entity_id: input_boolean.vaatwasser_vol
+    state: "on"
+actions:
+  - action: notify.mobile_app_jouw_telefoon
+    data:
+      title: "Zonne-overschot"
+      message: "Er is genoeg overschot. Je kunt de vaatwasser starten."
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.vaatwasser_vol

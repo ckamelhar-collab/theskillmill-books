@@ -1,0 +1,13 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch04, blok 4
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+  - sensor:
+      - name: "Mijn stroomprijs"
+        unique_id: mijn_stroomprijs
+        unit_of_measurement: "€/kWh"
+        state_class: measurement
+        availability: >
+          {{ has_value('sensor.energyzero_huidige_marktprijs') }}
+        state: >
+          {% set markt = states('sensor.energyzero_huidige_marktprijs') | float(0) %}
+          {% set opslag = states('input_number.stroom_opslag_incl_btw') | float(0) %}
+          {{ (markt + opslag) | round(4) }}

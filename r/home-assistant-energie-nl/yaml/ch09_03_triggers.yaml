@@ -1,0 +1,11 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch09, blok 3
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.verwachte_kwartierpiek
+    above: sensor.electricity_meter_maximum_demand_current_month
+    for: "00:00:30"
+conditions:
+  - condition: numeric_state
+    entity_id: sensor.verwachte_kwartierpiek
+    above: 2.5

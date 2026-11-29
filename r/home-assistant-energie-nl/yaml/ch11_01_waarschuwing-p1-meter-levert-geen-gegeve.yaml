@@ -1,0 +1,19 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch11, blok 1
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Waarschuwing: P1-meter levert geen gegevens"
+description: "Melding als de P1-sensor 10 minuten niet beschikbaar is."
+mode: single
+triggers:
+  - trigger: state
+    entity_id: sensor.p1_meter_power
+    to:
+      - "unavailable"
+      - "unknown"
+    for: "00:10:00"
+actions:
+  - action: notify.mobile_app_jouw_telefoon
+    data:
+      title: "Geen meetgegevens"
+      message: >
+        De P1-meter levert al 10 minuten geen gegevens. Automatiseringen die op
+        het vermogen draaien, werken nu niet goed. Controleer de P1-lezer en het wifi.

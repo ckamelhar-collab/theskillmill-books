@@ -1,0 +1,18 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch08, blok 3
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Laden stoppen"
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.laadstroom_doel
+    below: 5
+    for: "00:10:00"
+conditions:
+  - condition: state
+    entity_id: switch.laadpaal_charge
+    state: "on"
+    for: "00:10:00"
+actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.laadpaal_charge

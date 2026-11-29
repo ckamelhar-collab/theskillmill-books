@@ -1,0 +1,22 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch09, blok 2
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Piek: waarschuwing voor nieuwe kwartierpiek"
+description: "Melding als het lopende kwartier boven je grens uitkomt."
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.verwachte_kwartierpiek
+    above: input_number.piek_waarschuwing
+    for: "00:00:30"
+conditions:
+  - condition: template
+    value_template: "{{ now().minute % 15 >= 2 }}"
+actions:
+  - action: notify.mobile_app_jouw_telefoon
+    data:
+      title: "Je piek loopt op"
+      message: >
+        Het kwartier komt uit op {{ states('sensor.verwachte_kwartierpiek') }} kW.
+        De hoogste kwartierpiek van deze maand is
+        {{ states('sensor.electricity_meter_maximum_demand_current_month') }} kW.
+        Zet een grote verbruiker uit tot het volgende kwartier.

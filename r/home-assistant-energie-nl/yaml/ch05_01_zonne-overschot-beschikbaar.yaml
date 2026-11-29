@@ -1,0 +1,14 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch05, blok 1
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+template:
+  - sensor:
+      - name: "Zonne-overschot beschikbaar"
+        unique_id: zonne_overschot_beschikbaar
+        unit_of_measurement: "W"
+        availability: >
+          {{ has_value('sensor.p1_meter_power')
+             and has_value('sensor.boiler_stekker_power') }}
+        state: >
+          {% set net = states('sensor.p1_meter_power') | float(0) %}
+          {% set boiler = states('sensor.boiler_stekker_power') | float(0) %}
+          {{ (0 - net + boiler) | round(0) }}

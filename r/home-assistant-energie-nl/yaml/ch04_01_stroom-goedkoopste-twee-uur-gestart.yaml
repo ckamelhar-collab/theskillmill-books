@@ -1,0 +1,13 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch04, blok 1
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Stroom: goedkoopste twee uur gestart"
+description: "Voorbeeld-ID's. Zoek je eigen sensor in Hulpmiddelen > Statussen."
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.energyzero_perioden_even_goedkoop_of_goedkoper
+    below: 9
+actions:
+  - action: notify.mobile_app_jouw_telefoon
+    data:
+      message: "Je zit in de goedkoopste twee uur van vandaag."
+mode: single

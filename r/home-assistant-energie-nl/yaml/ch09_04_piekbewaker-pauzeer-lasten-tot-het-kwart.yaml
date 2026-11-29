@@ -1,0 +1,33 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch09, blok 4
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Piekbewaker: pauzeer lasten tot het kwartier om is"
+description: "Zet boiler en laadpaal uit als het kwartier boven de pauzeergrens uitkomt, en zet ze om het kwartier weer aan."
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.verwachte_kwartierpiek
+    above: input_number.piek_pauzeren
+    for: "00:00:20"
+conditions:
+  - condition: template
+    value_template: "{{ now().minute % 15 >= 2 }}"
+actions:
+  - action: switch.turn_off
+    target:
+      entity_id:
+        - switch.boiler_stekker
+        - switch.laadpaal_charge
+  - action: notify.mobile_app_jouw_telefoon
+    data:
+      title: "Piekbewaker"
+      message: "Boiler en laadpaal gepauzeerd tot het volgende kwartier."
+  - wait_for_trigger:
+      - trigger: time_pattern
+        minutes: "/15"
+    timeout: "00:16:00"
+    continue_on_timeout: true
+  - action: switch.turn_on
+    target:
+      entity_id:
+        - switch.boiler_stekker
+        - switch.laadpaal_charge

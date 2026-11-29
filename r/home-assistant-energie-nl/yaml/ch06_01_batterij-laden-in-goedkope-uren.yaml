@@ -1,0 +1,19 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch06, blok 1
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Batterij laden in goedkope uren"
+description: "Start een volledige lading in een goedkoop uur als de batterij niet bijna vol is."
+mode: single
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.stroom_nu_goedkoop
+    to: "on"
+conditions:
+  - condition: numeric_state
+    entity_id: sensor.batterij_laadniveau
+    below: 70
+actions:
+  - action: select.select_option
+    target:
+      entity_id: select.batterijgroep_laadstrategie
+    data:
+      option: "One-time full charge"

@@ -1,0 +1,42 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch04, blok 2
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+template:
+  # 1. Haalt elke ochtend de prijzen van vandaag op en bewaart de goedkoopste periodes
+  - triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: time
+        at: "00:05:00"
+    actions:
+      - action: energyzero.get_energy_prices
+        response_variable: prijzen
+        data:
+          config_entry: JOUW_CONFIG_ENTRY_ID
+          incl_vat: true
+          interval: quarter        # gebruik 'hour' als je leverancier per uur rekent
+    sensor:
+      - name: "Goedkoopste kwartieren vandaag"
+        unique_id: goedkoopste_kwartieren_vandaag
+        unit_of_measurement: "€/kWh"
+        state: "{{ prijzen.prices | map(attribute='price') | min }}"
+        attributes:
+          goedkoopste_starts: >
+            {{ (prijzen.prices | sort(attribute='price'))[:8]
+               | map(attribute='start') | list }}
+
+  # 2. Zegt of je nu in een van die periodes zit
+  - binary_sensor:
+      - name: "Stroom nu goedkoop"
+        unique_id: stroom_nu_goedkoop
+        state: >
+          {% set starts = state_attr('sensor.goedkoopste_kwartieren_vandaag',
+                                     'goedkoopste_starts') or [] %}
+          {% set nu = now() %}
+          {% set ns = namespace(raak=false) %}
+          {% for s in starts %}
+            {% set begin = as_datetime(s) %}
+            {% if begin <= nu < begin + timedelta(minutes=15) %}
+              {% set ns.raak = true %}
+            {% endif %}
+          {% endfor %}
+          {{ ns.raak }}

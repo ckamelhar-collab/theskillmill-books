@@ -1,0 +1,21 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch05, blok 4
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Boiler uit bij wegvallend overschot"
+description: "Zet de boiler uit als het overschot 10 minuten te laag is."
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.zonne_overschot_beschikbaar
+    below: 500
+    for: "00:10:00"
+  - trigger: time
+    at: "18:00:00"
+conditions:
+  - condition: state
+    entity_id: switch.boiler_stekker
+    state: "on"
+    for: "00:15:00"
+actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.boiler_stekker

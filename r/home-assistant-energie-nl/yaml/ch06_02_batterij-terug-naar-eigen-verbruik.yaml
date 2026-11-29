@@ -1,0 +1,21 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch06, blok 2
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Batterij terug naar eigen verbruik"
+description: "Zet de batterij terug naar Net zero als het goedkope uur voorbij is of de batterij vol is."
+mode: single
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.stroom_nu_goedkoop
+    to: "off"
+    for: "00:02:00"
+  - trigger: numeric_state
+    entity_id: sensor.batterij_laadniveau
+    above: 95
+    for: "00:01:00"
+conditions: []
+actions:
+  - action: select.select_option
+    target:
+      entity_id: select.batterijgroep_laadstrategie
+    data:
+      option: "Net zero"

@@ -1,0 +1,20 @@
+# Slim energiebeheer met Home Assistant (Digital Basics Press, 2026) - ch07, blok 1
+# Voorbeeld: vervang de entiteit-ID's door die van jouw installatie.
+alias: "Warmtepomp: Plus in goedkope uren"
+description: "Zet SG Ready op Plus tijdens de goedkoopste uren, alleen als het niet te warm is."
+mode: single
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.stroom_nu_goedkoop
+    to: "on"
+    for: "00:05:00"
+conditions:
+  - condition: numeric_state
+    entity_id: sensor.woonkamer_temperatuur
+    below: 21.5
+actions:
+  - action: select.select_option
+    target:
+      entity_id: select.warmtepomp_sg_ready
+    data:
+      option: "Plus"
