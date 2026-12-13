@@ -1,0 +1,43 @@
+Ordnervorlage fuer den Jellyfin-Medienserver (Beispiele: Server "medienserver", Adresse 192.168.178.20)
+Alle Pfade sind Beispiele. Ersetze sie durch deine eigenen.
+
+=== Linux (Docker, Kapitel 3 und 5) ===
+
+/srv/jellyfin/
+  compose.yaml
+  config/
+  cache/
+/srv/medien/
+  filme/
+    Metropolis (1927)/
+      Metropolis (1927).mkv
+  serien/
+    Die Brombeerbande/
+      Season 01/
+        Die Brombeerbande S01E01.mkv
+  musik/
+    Interpret/
+      Album/
+        01 Titel.flac
+  hoerbuecher/
+  fotos/
+  heimvideos/
+    Urlaub Ostsee (2025)/
+      Urlaub Ostsee (2025).mp4
+
+Ordner anlegen:
+
+sudo mkdir -p /srv/jellyfin/config /srv/jellyfin/cache
+sudo mkdir -p /srv/medien/filme /srv/medien/serien /srv/medien/musik
+sudo mkdir -p /srv/medien/hoerbuecher /srv/medien/fotos /srv/medien/heimvideos
+sudo chown -R 1000:1000 /srv/jellyfin
+
+=== Windows (Kapitel 3 und 4) ===
+
+D:\Medien\
+  Filme\
+  Serien\
+  Musik\
+  Hörbücher\
+  Fotos\
+  Heimvideos\
