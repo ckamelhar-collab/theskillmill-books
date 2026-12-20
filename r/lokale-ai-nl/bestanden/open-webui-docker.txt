@@ -1,0 +1,21 @@
+Open WebUI met Docker - het commando uit hoofdstuk 6 van "Lokale AI voor beginners" (Digital Basics Press)
+Geschreven voor Open WebUI 0.13.x (november 2026). Controleer de actuele versie op docs.openwebui.com.
+
+Stap 1. Maak een eigen geheime sleutel (zie hoofdstuk 6, stap 2) en bewaar die in je wachtwoordmanager.
+Stap 2. Plak dit commando op één regel in PowerShell of Terminal en vervang <jouw-eigen-sleutel> door je sleutel:
+
+docker run -d -p 127.0.0.1:3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data -e WEBUI_SECRET_KEY=<jouw-eigen-sleutel> --name open-webui --restart always ghcr.io/open-webui/open-webui:main
+
+Wat doet elk onderdeel?
+  -d                                          Draait de container op de achtergrond.
+  -p 127.0.0.1:3000:8080                      Het scherm komt op poort 3000 van JOUW computer. Door "127.0.0.1:" kan alleen deze computer de pagina openen.
+  --add-host=host.docker.internal:host-gateway Geeft de container een naam waarmee hij je computer bereikt, waar Ollama draait.
+  -v open-webui:/app/backend/data             Het volume: opslag buiten de container voor gesprekken, accounts en instellingen. Draai nooit zonder.
+  -e WEBUI_SECRET_KEY=...                     Je geheime sleutel; houd hem gelijk bij elke update.
+  --name open-webui                           De naam van de container.
+  --restart always                            Start de container opnieuw na het opstarten van je computer.
+  ghcr.io/open-webui/open-webui:main          Het programma. :main is de versie met alles erin; de lichtere :slim laat documenten en lokale spraak weg.
+
+Stap 3. Open http://localhost:3000 in je browser en maak het eerste account (de beheerder).
+
+Let op: zet Open WebUI en poort 11434 van Ollama nooit op internet. Lees hoofdstuk 6 en 12.
