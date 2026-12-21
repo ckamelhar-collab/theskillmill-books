@@ -33,14 +33,14 @@
 <img class="cover" src="cover.jpg" alt="Slim energiebeheer met Home Assistant" width="150">
 <h1>Slim energiebeheer met Home Assistant</h1>
 <p><a class="store sug" href="yaml/">Gratis: alle YAML uit dit boek als kopieerbare bestanden</a></p>
-<p class="ask">Als je dit boek hebt gelezen, helpt een eerlijke recensie andere lezers te beslissen of het iets voor hen is. Kies hieronder je Amazon-winkel.</p>
+<p class="ask">Als je dit boek hebt gelezen, helpt je eerlijke beoordeling andere lezers te beslissen of het iets voor hen is. Alleen sterren geven kost een paar seconden; een geschreven recensie mag, maar hoeft niet. Kies de Amazon-winkel waar je het boek kocht.</p>
 <div class="tabs" id="tabs" hidden></div>
 <div id="stores"></div>
-<p class="note">Een recensie schrijven is helemaal vrijwillig. Je moet ingelogd zijn bij Amazon; de knop opent het recensieformulier van die winkel.</p>
+<p class="note">Beoordelen is helemaal vrijwillig. Je moet ingelogd zijn bij Amazon; de knop opent het recensieformulier van die winkel. Amazon accepteert alleen beoordelingen van accounts die in de afgelopen 12 maanden voor ongeveer 50 euro in die winkel hebben besteld. Kies daarom de winkel waar je meestal bestelt: Nederland of België.</p>
 </main>
 <script>
 (function(){
-  var BOOK = {"slug": "home-assistant-energie-nl", "home": "nl", "formats": {"ebook": {"asin": "B0HFRDX1D9", "stores": ["nl", "com", "de"]}, "print": {"asin": "B0HT8TTDQC", "stores": ["nl"]}}, "names": {"com": "Verenigde Staten", "co.uk": "United Kingdom", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Duitsland", "fr": "France", "es": "Spain", "it": "Italy", "nl": "Nederland", "se": "Sweden", "com.mx": "Mexico"}}, T = {"ebook": "Kindle-e-book", "print": "Paperback", "suggested": "Voorgesteld voor jou"};
+  var BOOK = {"slug": "home-assistant-energie-nl", "home": "nl", "formats": {"ebook": {"asin": "B0HFRDX1D9", "stores": ["nl", "com", "de"]}, "print": {"asin": "B0HT8TTDQC", "stores": ["nl", "com.be", "de"]}}, "names": {"com": "Verenigde Staten", "co.uk": "United Kingdom", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Duitsland", "fr": "France", "es": "Spain", "it": "Italy", "nl": "Nederland", "com.be": "België", "se": "Sweden", "com.mx": "Mexico"}}, T = {"ebook": "Kindle-e-book", "print": "Paperback", "suggested": "Voorgesteld voor jou"};
   var fmts = Object.keys(BOOK.formats);
   var q = new URLSearchParams(location.search);
   var cur = q.get('f') === 'print' && BOOK.formats.print ? 'print' : (BOOK.formats.ebook ? 'ebook' : fmts[0]);
@@ -49,8 +49,9 @@
     var forced = q.get('mp'); if (forced) return forced;
     var l = (navigator.language || '').toLowerCase(), tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
-    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de'};
+    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de','nl-be':'com.be','fr-be':'com.be'};
     if (m[l]) return m[l];
+    if (tz === 'Europe/Brussels') return 'com.be';
     var p = l.split('-')[0];
     var byLang = {de:'de',fr:'fr',es:'es',it:'it',nl:'nl',sv:'se'};
     if (byLang[p]) return byLang[p];

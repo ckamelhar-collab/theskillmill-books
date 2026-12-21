@@ -32,14 +32,14 @@
 <main>
 <img class="cover" src="cover.jpg" alt="Home Assistant Smart Home für Einsteiger" width="150">
 <h1>Home Assistant Smart Home für Einsteiger</h1>
-<p class="ask">Wenn du dieses Buch gelesen hast, hilft eine ehrliche Bewertung anderen Leserinnen und Lesern bei ihrer Entscheidung. Wähle unten deinen Amazon-Shop.</p>
+<p class="ask">Wenn du dieses Buch gelesen hast, hilft deine ehrliche Bewertung anderen Leserinnen und Lesern bei ihrer Entscheidung. Nur Sterne zu vergeben dauert ein paar Sekunden; ein Text ist freiwillig. Wähle den Amazon-Shop, in dem du das Buch gekauft hast.</p>
 <div class="tabs" id="tabs" hidden></div>
 <div id="stores"></div>
-<p class="note">Eine Bewertung ist völlig freiwillig. Du musst bei Amazon angemeldet sein; der Button öffnet das Bewertungsformular des jeweiligen Shops.</p>
+<p class="note">Eine Bewertung ist völlig freiwillig. Du musst bei Amazon angemeldet sein; der Button öffnet das Bewertungsformular des jeweiligen Shops. Amazon nimmt Bewertungen nur von Konten an, die in den letzten 12 Monaten für etwa 50 Euro in diesem Shop eingekauft haben.</p>
 </main>
 <script>
 (function(){
-  var BOOK = {"slug": "home-assistant-de", "home": "de", "formats": {"ebook": {"asin": "B0HM2594DZ", "stores": ["de", "com", "co.uk"]}, "print": {"asin": "B0HMNBMLT3", "stores": ["de"]}}, "names": {"com": "USA", "co.uk": "Vereinigtes Königreich", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Deutschland", "fr": "France", "es": "Spain", "it": "Italy", "nl": "Netherlands", "se": "Sweden", "com.mx": "Mexico"}}, T = {"ebook": "Kindle-eBook", "print": "Taschenbuch", "suggested": "Für dich vorgeschlagen"};
+  var BOOK = {"slug": "home-assistant-de", "home": "de", "formats": {"ebook": {"asin": "B0HM2594DZ", "stores": ["de", "com", "co.uk"]}, "print": {"asin": "B0HMNBMLT3", "stores": ["de"]}}, "names": {"com": "USA", "co.uk": "Vereinigtes Königreich", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Deutschland", "fr": "France", "es": "Spain", "it": "Italy", "nl": "Netherlands", "com.be": "Belgium", "se": "Sweden", "com.mx": "Mexico"}}, T = {"ebook": "Kindle-eBook", "print": "Taschenbuch", "suggested": "Für dich vorgeschlagen"};
   var fmts = Object.keys(BOOK.formats);
   var q = new URLSearchParams(location.search);
   var cur = q.get('f') === 'print' && BOOK.formats.print ? 'print' : (BOOK.formats.ebook ? 'ebook' : fmts[0]);
@@ -48,8 +48,9 @@
     var forced = q.get('mp'); if (forced) return forced;
     var l = (navigator.language || '').toLowerCase(), tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
-    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de'};
+    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de','nl-be':'com.be','fr-be':'com.be'};
     if (m[l]) return m[l];
+    if (tz === 'Europe/Brussels') return 'com.be';
     var p = l.split('-')[0];
     var byLang = {de:'de',fr:'fr',es:'es',it:'it',nl:'nl',sv:'se'};
     if (byLang[p]) return byLang[p];

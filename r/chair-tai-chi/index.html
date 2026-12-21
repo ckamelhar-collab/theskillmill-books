@@ -32,14 +32,14 @@
 <main>
 <img class="cover" src="cover.jpg" alt="Chair Tai Chi for Seniors Over 60" width="150">
 <h1>Chair Tai Chi for Seniors Over 60</h1>
-<p class="ask">If you have read this book, an honest review helps other readers decide whether it is right for them. Pick your Amazon store below.</p>
+<p class="ask">If you have read this book, your honest rating helps other readers decide whether it is right for them. Stars alone take a few seconds; a written review is optional. Pick the Amazon store where you bought the book.</p>
 <div class="tabs" id="tabs" hidden></div>
 <div id="stores"></div>
-<p class="note">Reviews are entirely optional. You need to be signed in to Amazon; the button opens that store&#x27;s review form.</p>
+<p class="note">Rating is entirely optional. You need to be signed in to Amazon; the button opens that store&#x27;s review form. Amazon only accepts ratings from accounts that have spent about 50 dollars, pounds or euros in that store in the past 12 months, so pick the store you normally buy from.</p>
 </main>
 <script>
 (function(){
-  var BOOK = {"slug": "chair-tai-chi", "home": "com", "formats": {"ebook": {"asin": "B0HL23522R", "stores": ["com", "co.uk", "ca", "com.au", "ie", "de", "fr", "es", "it", "nl", "se"]}, "print": {"asin": "B0HL26QBXB", "stores": ["com", "co.uk", "ca", "com.au", "de", "fr", "es", "it", "nl", "se"]}}, "names": {"com": "United States", "co.uk": "United Kingdom", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Germany", "fr": "France", "es": "Spain", "it": "Italy", "nl": "Netherlands", "se": "Sweden", "com.mx": "Mexico"}}, T = {"ebook": "Kindle ebook", "print": "Paperback", "suggested": "Suggested for you"};
+  var BOOK = {"slug": "chair-tai-chi", "home": "com", "formats": {"ebook": {"asin": "B0HL23522R", "stores": ["com", "co.uk", "ca", "com.au", "ie", "de", "fr", "es", "it", "nl", "se"]}, "print": {"asin": "B0HL26QBXB", "stores": ["com", "co.uk", "ca", "com.au", "de", "fr", "es", "it", "nl", "se", "com.be"]}}, "names": {"com": "United States", "co.uk": "United Kingdom", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Germany", "fr": "France", "es": "Spain", "it": "Italy", "nl": "Netherlands", "com.be": "Belgium", "se": "Sweden", "com.mx": "Mexico"}}, T = {"ebook": "Kindle ebook", "print": "Paperback", "suggested": "Suggested for you"};
   var fmts = Object.keys(BOOK.formats);
   var q = new URLSearchParams(location.search);
   var cur = q.get('f') === 'print' && BOOK.formats.print ? 'print' : (BOOK.formats.ebook ? 'ebook' : fmts[0]);
@@ -48,8 +48,9 @@
     var forced = q.get('mp'); if (forced) return forced;
     var l = (navigator.language || '').toLowerCase(), tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
-    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de'};
+    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de','nl-be':'com.be','fr-be':'com.be'};
     if (m[l]) return m[l];
+    if (tz === 'Europe/Brussels') return 'com.be';
     var p = l.split('-')[0];
     var byLang = {de:'de',fr:'fr',es:'es',it:'it',nl:'nl',sv:'se'};
     if (byLang[p]) return byLang[p];

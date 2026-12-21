@@ -32,14 +32,14 @@
 <main>
 <img class="cover" src="cover.jpg" alt="Home Assistant Smart Home: il Metodo a Strati" width="150">
 <h1>Home Assistant Smart Home: il Metodo a Strati</h1>
-<p class="ask">Se hai letto questo libro, una recensione onesta aiuta altri lettori a capire se fa per loro. Scegli qui sotto il tuo negozio Amazon.</p>
+<p class="ask">Se hai letto questo libro, una recensione onesta aiuta altri lettori a capire se fa per loro. Scegli qui sotto il tuo negozio Amazon. Dare solo le stelle richiede pochi secondi; scrivere una recensione è facoltativo.</p>
 <div class="tabs" id="tabs" hidden></div>
 <div id="stores"></div>
 <p class="note">Lasciare una recensione è del tutto facoltativo. Devi aver effettuato l&#x27;accesso ad Amazon; il pulsante apre il modulo di recensione di quel negozio.</p>
 </main>
 <script>
 (function(){
-  var BOOK = {"slug": "home-assistant-it", "home": "it", "formats": {"ebook": {"asin": "B0HQ1J7WVJ", "stores": ["it", "com", "co.uk"]}, "print": {"asin": "B0HPZWSVL8", "stores": ["it"]}}, "names": {"com": "Stati Uniti", "co.uk": "Regno Unito", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Germania", "fr": "Francia", "es": "Spagna", "it": "Italia", "nl": "Netherlands", "se": "Sweden", "com.mx": "Mexico"}}, T = {"ebook": "eBook Kindle", "print": "Copertina flessibile", "suggested": "Suggerito per te"};
+  var BOOK = {"slug": "home-assistant-it", "home": "it", "formats": {"ebook": {"asin": "B0HQ1J7WVJ", "stores": ["it", "com", "co.uk"]}, "print": {"asin": "B0HPZWSVL8", "stores": ["it"]}}, "names": {"com": "Stati Uniti", "co.uk": "Regno Unito", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Germania", "fr": "Francia", "es": "Spagna", "it": "Italia", "nl": "Netherlands", "com.be": "Belgium", "se": "Sweden", "com.mx": "Mexico"}}, T = {"ebook": "eBook Kindle", "print": "Copertina flessibile", "suggested": "Suggerito per te"};
   var fmts = Object.keys(BOOK.formats);
   var q = new URLSearchParams(location.search);
   var cur = q.get('f') === 'print' && BOOK.formats.print ? 'print' : (BOOK.formats.ebook ? 'ebook' : fmts[0]);
@@ -48,8 +48,9 @@
     var forced = q.get('mp'); if (forced) return forced;
     var l = (navigator.language || '').toLowerCase(), tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
-    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de'};
+    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de','nl-be':'com.be','fr-be':'com.be'};
     if (m[l]) return m[l];
+    if (tz === 'Europe/Brussels') return 'com.be';
     var p = l.split('-')[0];
     var byLang = {de:'de',fr:'fr',es:'es',it:'it',nl:'nl',sv:'se'};
     if (byLang[p]) return byLang[p];

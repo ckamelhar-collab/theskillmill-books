@@ -32,14 +32,14 @@
 <main>
 <img class="cover" src="cover.jpg" alt="Home Assistant Smart Home for nybegynnere" width="150">
 <h1>Home Assistant Smart Home for nybegynnere</h1>
-<p class="ask">Hvis du har lest denne boken, hjelper en ærlig anmeldelse andre lesere med å avgjøre om den passer for dem. Velg Amazon-butikken din nedenfor.</p>
+<p class="ask">Hvis du har lest denne boken, hjelper en ærlig anmeldelse andre lesere med å avgjøre om den passer for dem. Velg Amazon-butikken din nedenfor. Det tar bare noen sekunder å gi stjerner; en skrevet anmeldelse er valgfritt.</p>
 <div class="tabs" id="tabs" hidden></div>
 <div id="stores"></div>
 <p class="note">Det er helt frivillig å skrive en anmeldelse. Du må være logget inn på Amazon; knappen åpner anmeldelsesskjemaet i den butikken.</p>
 </main>
 <script>
 (function(){
-  var BOOK = {"slug": "home-assistant-nb", "home": "de", "formats": {"ebook": {"asin": "B0HSPM2612", "stores": ["de", "com"]}, "print": {"asin": "B0HT34HWMY", "stores": ["de", "se"]}}, "names": {"com": "USA", "co.uk": "United Kingdom", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Tyskland", "fr": "France", "es": "Spain", "it": "Italy", "nl": "Netherlands", "se": "Sverige", "com.mx": "Mexico"}}, T = {"ebook": "Kindle-e-bok", "print": "Pocketbok", "suggested": "Foreslått for deg"};
+  var BOOK = {"slug": "home-assistant-nb", "home": "de", "formats": {"ebook": {"asin": "B0HSPM2612", "stores": ["de", "com"]}, "print": {"asin": "B0HT34HWMY", "stores": ["de", "se"]}}, "names": {"com": "USA", "co.uk": "United Kingdom", "ca": "Canada", "com.au": "Australia", "ie": "Ireland", "de": "Tyskland", "fr": "France", "es": "Spain", "it": "Italy", "nl": "Netherlands", "com.be": "Belgium", "se": "Sverige", "com.mx": "Mexico"}}, T = {"ebook": "Kindle-e-bok", "print": "Pocketbok", "suggested": "Foreslått for deg"};
   var fmts = Object.keys(BOOK.formats);
   var q = new URLSearchParams(location.search);
   var cur = q.get('f') === 'print' && BOOK.formats.print ? 'print' : (BOOK.formats.ebook ? 'ebook' : fmts[0]);
@@ -48,8 +48,9 @@
     var forced = q.get('mp'); if (forced) return forced;
     var l = (navigator.language || '').toLowerCase(), tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
-    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de'};
+    var m = {'en-gb':'co.uk','en-au':'com.au','en-ca':'ca','fr-ca':'ca','en-ie':'ie','en-us':'com','en-nz':'com.au','es-mx':'com.mx','es-es':'es','de-de':'de','de-at':'de','de-ch':'de','nl-be':'com.be','fr-be':'com.be'};
     if (m[l]) return m[l];
+    if (tz === 'Europe/Brussels') return 'com.be';
     var p = l.split('-')[0];
     var byLang = {de:'de',fr:'fr',es:'es',it:'it',nl:'nl',sv:'se'};
     if (byLang[p]) return byLang[p];
