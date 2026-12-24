@@ -1,0 +1,18 @@
+Oefenmodellen bij het boek "3D-printen met Bambu Lab voor beginners" (Digital Basics Press)
+
+Dit zijn eigen ontwerpen van de uitgever. Je mag ze vrij printen, aanpassen en delen voor eigen gebruik.
+De modellen zijn STL-bestanden. Je opent ze in Bambu Studio zoals in hoofdstuk 6 van het boek staat.
+De maten zijn breedte x diepte x hoogte in millimeters, in de stand waarin het bestand opent.
+
+Model                   Maat (mm)             In het boek
+kabelclip.stl           31 x 14 x 10          hoofdstuk 6, 7, 9 en 13
+opbergbakje.stl         70 x 50 x 35          hoofdstuk 7 en 11
+telefoonstandaard.stl   53,5 x 60 x 72,5      hoofdstuk 7 en 8
+poortje.stl             60 x 20 x 38          hoofdstuk 8
+haakje.stl              26 x 61 x 14          hoofdstuk 8
+sleutelhanger.stl       60 x 22 x 3           hoofdstuk 10 en 11
+vaas.stl                71,2 x 71,2 x 120     hoofdstuk 11
+
+Alle zeven modellen zijn gesloten vormen, zonder gaten in het oppervlak.
+De uitgever heeft de modellen ontworpen en nagemeten, maar niet zelf geprint.
+Begin met de kabelclip: die is klein en snel klaar.
